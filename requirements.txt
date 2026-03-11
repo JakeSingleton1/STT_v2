@@ -1,0 +1,42 @@
+# ─── Core Transcription Engine ─────────────────────────────────────────────
+faster-whisper>=1.0.3          # CTranslate2-based Whisper inference (4x faster, fully local)
+ctranslate2>=4.0.0             # Required backend for faster-whisper
+
+# ─── Audio I/O & Processing ──────────────────────────────────────────────────
+sounddevice>=0.4.6             # Low-latency microphone capture via PortAudio
+soundfile>=0.12.1              # WAV/FLAC/OGG read-write
+numpy>=1.24.0                  # Audio array operations
+pydub>=0.25.1                  # Multi-format conversion (requires ffmpeg system binary)
+
+# ─── GUI Framework ───────────────────────────────────────────────────────────
+customtkinter>=5.2.2           # Modern themed Tkinter widgets
+CTkMessagebox>=2.7             # Styled dialog boxes for CustomTkinter
+
+# ─── Visualization ───────────────────────────────────────────────────────────
+matplotlib>=3.8.0              # Waveform rendering (embedded in Tkinter canvas)
+
+# ─── Speaker Diarization ─────────────────────────────────────────────────────
+pyannote.audio>=3.1.0          # Direct pyannote diarization pipeline (no whisperX wrapper)
+torch>=2.0.0                   # Required backend for pyannote
+torchaudio>=2.0.0              # Audio resampling utilities
+                               #   Requires HuggingFace token (set in Settings)
+                               #   Accept user agreement at:
+                               #     huggingface.co/pyannote/speaker-diarization-community-1
+                               #   Models cached locally after first download — no runtime data transmission
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+Pillow>=10.0.0                 # Image handling for GUI assets
+
+# ─── System Notes ─────────────────────────────────────────────────────────────
+# ffmpeg must be installed at the system level:
+#   macOS  : brew install ffmpeg
+#   Ubuntu : sudo apt install ffmpeg
+#   Windows: https://ffmpeg.org/download.html  (add to PATH)
+#
+# CUDA (optional, NVIDIA GPU acceleration):
+#   pip install ctranslate2-cuda  (replaces ctranslate2 above)
+#   Set device = "cuda" and compute_type = "float16" in Settings
+#
+# Apple Silicon (M1/M2/M3):
+#   Default CPU with int8 quantization is fast on Apple Silicon.
+#   MPS (Metal) not yet supported by CTranslate2 directly.
